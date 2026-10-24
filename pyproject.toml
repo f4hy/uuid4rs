@@ -1,0 +1,24 @@
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "uuid4rs"
+description = "Fast drop-in uuid.uuid4() that returns genuine stdlib uuid.UUID objects"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Brendan Fahy" }]
+requires-python = ">=3.9"
+keywords = ["uuid", "uuid4", "rust", "performance"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Operating System :: OS Independent",
+]
+dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/f4hy/uuid4rs"
+
+[dependency-groups]
+dev = ["pytest", "pydantic", "uuid-utils"]

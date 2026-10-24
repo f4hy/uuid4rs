@@ -1,0 +1,19 @@
+[package]
+name = "uuid4rs"
+version = "0.1.0"
+edition = "2021"
+description = "Fast drop-in uuid.uuid4() returning genuine stdlib uuid.UUID objects"
+license = "MIT"
+repository = "https://github.com/f4hy/uuid4rs"
+
+[lib]
+name = "uuid4rs"
+crate-type = ["cdylib"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[dependencies]
+getrandom = "0.4.3"
+pyo3 = { version = "0.30.1", features = ["extension-module"] }
